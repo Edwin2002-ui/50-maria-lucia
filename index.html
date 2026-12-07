@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los 50 de María Lucía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Marcellus&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: tierno, festivo y sobrio; una hija o hijo que invita a celebrar a su mamá. Papel blanco, mucho aire.
+IDEA: "Cincuenta años, cincuenta flores": una tarjeta doblada con el 50 en relieve que, al abrirse, florece flor por flor.
+PICTURE: el 50 formado por exactamente 50 flores dibujadas a mano en SVG que brotan una tras otra sobre un contorno dorado.
+COLOUR and TYPE: blanco puro, tinta ciruela, oro de estampado; flores durazno, rosa, lila y mantequilla. Abril Fatface, Marcellus, Mrs Saint Delafield.
+LAYOUT: una columna centrada de 460px: firma, 50 florido, mensaje, calendario de diciembre con el 12 encerrado a mano, lugar, confirmación.
+*/
+:root{color-scheme:light;--ink:#3a2a31;--mute:#86757b;--line:#eee5e1;--blush:#f4ece0;
+  --foil:linear-gradient(100deg,#8f6a2b 0%,#d8b46c 22%,#a27a33 45%,#f1dca4 62%,#9b7431 82%,#c9a45c 100%)}
+*{box-sizing:border-box;min-width:0}
+html{background:#fdfbf7}
+body{position:relative;min-height:100vh;margin:0;background:#fdfbf7;color:var(--ink);font:17px/1.6 "Marcellus","Times New Roman",serif;overflow-x:clip}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #b8913f;outline-offset:4px;border-radius:2px}
+.foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Tarjeta doblada ---------- */
+.intro{position:fixed;inset:0;z-index:30;background:#fdfbf7;overflow:hidden;display:grid;place-items:center;align-content:center;gap:34px;padding:24px;transition:opacity .8s ease,visibility 0s linear .8s}
+.stage{perspective:1800px;border:0;background:none;padding:0;cursor:pointer;display:block}
+.card3d{position:relative;width:min(64vw,300px);aspect-ratio:5/7;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.55,.05,.25,1)}
+.inside,.front,.back{position:absolute;inset:0;border-radius:2px}
+.inside{background:#fff;box-shadow:0 1px 2px rgba(58,42,49,.12),0 18px 40px -18px rgba(58,42,49,.35);display:grid;place-content:center;text-align:center;gap:6px;padding:12%}
+.inside .sig{font:400 clamp(34px,10vw,46px)/1 "Mrs Saint Delafield",cursive}
+.inside small{font-size:13px;letter-spacing:.06em;color:var(--mute)}
+.cover{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transform:translateZ(2px);transition:transform 1.2s cubic-bezier(.55,.05,.25,1)}
+.front,.back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:linear-gradient(155deg,#fff 0%,#faf8f6 100%);box-shadow:0 1px 2px rgba(58,42,49,.14),0 26px 50px -20px rgba(58,42,49,.42);display:grid;place-items:center;overflow:hidden}
+.front::before{content:"";position:absolute;inset:7%;border:1px solid #d6bd85}
+.emboss{font:400 clamp(110px,34vw,160px)/1 "Abril Fatface",serif;color:#fbfaf9;text-shadow:-1px -1px 0 #fff,1px 1px 1px rgba(58,42,49,.16),2px 3px 6px rgba(58,42,49,.08);margin-top:-8%}
+.front .sig{position:absolute;bottom:13%;font:400 clamp(30px,9vw,40px)/1 "Mrs Saint Delafield",cursive}
+.back{transform:rotateY(180deg);background:#f7f3f1;box-shadow:inset -14px 0 24px -16px rgba(58,42,49,.25)}
+.hint{margin:0;color:var(--mute);font-size:16px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.opening .card3d{transform:translateX(36%) scale(.9)}
+.opening .cover{transform:translateZ(2px) rotateY(-168deg)}
+.opened .intro{opacity:0;visibility:hidden}
+
+/* ---------- Página ---------- */
+main{position:relative;z-index:1;width:min(100%,460px);margin:0 auto;padding:clamp(96px,16vh,130px) 26px clamp(170px,30vw,230px);text-align:center}
+/* marco fino y ondas de papel en capas */
+.frame{position:absolute;inset:14px;border:1px solid #dcc59c;pointer-events:none;z-index:0}
+.frame::after{content:"";position:absolute;inset:5px;border:1px solid #efe3cc}
+.paper{position:absolute;width:clamp(230px,62vw,440px);height:auto;pointer-events:none;z-index:2;overflow:visible}
+.paper.tl{top:0;left:0}
+.paper.br{bottom:0;right:0;transform:rotate(180deg)}
+.intro .paper{width:clamp(200px,52vw,380px)}
+.intro .paper.br{position:absolute}
+.front .mini{position:absolute;width:62%;top:0;left:0;pointer-events:none}
+.front .mini.br{left:auto;top:auto;right:0;bottom:0;transform:rotate(180deg)}
+main~.paper,.paper.page{transition:transform 1.6s cubic-bezier(.3,.7,.2,1),opacity 1.2s ease}
+.paper.page.tl{opacity:0;transform:translate(-26px,-26px)}
+.paper.page.br{opacity:0;transform:rotate(180deg) translate(-26px,-26px)}
+.opened .paper.page.tl{opacity:1;transform:none}
+.opened .paper.page.br{opacity:1;transform:rotate(180deg)}
+.who{font:400 clamp(46px,14vw,64px)/1 "Mrs Saint Delafield",cursive;margin:0 0 -4px;padding:.12em .2em 0}
+.kicker{margin:8px 0 -4px;font-size:clamp(17px,4.6vw,20px);color:var(--mute);letter-spacing:.03em}
+.hero{position:relative;margin:0 -22px}
+.num{font-family:'Bodoni Moda',Didot,'Bodoni 72',serif;font-variation-settings:'opsz' 72,'wght' 400;font-optical-sizing:none;stroke:url(#gnum);stroke-width:4;paint-order:stroke;stroke-linejoin:round;opacity:0;transform:translateY(14px);transform-box:fill-box}
+.opened .num{animation:rise 1.2s ease .5s forwards}
+.swash{fill:none;stroke:url(#gfoil);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.opened .swash{animation:draw 2.2s cubic-bezier(.6,0,.3,1) .9s forwards}
+.script{clip-path:inset(0 100% 0 0)}
+.opened .script{animation:write 1.9s cubic-bezier(.5,0,.4,1) 1.5s forwards}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px auto 0;width:min(56%,210px)}
+.divider span{flex:1;height:1px;background:#dcc496}.divider svg{width:9px;height:9px;fill:#c49a5f;flex:none}
+#fifty{display:block;width:100%;height:auto;overflow:visible}
+.fl,.lf{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(0) rotate(-50deg)}
+.opened .fl,.opened .lf{animation:bloom .7s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:var(--d)}
+@keyframes bloom{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+.later{opacity:0;transform:translateY(10px)}
+.opened .later{animation:rise .9s ease forwards;animation-delay:var(--r,3.2s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.msg{font-size:clamp(20px,5.4vw,23px);line-height:1.4;margin:30px auto 0;max-width:20em;text-wrap:balance}
+
+section{margin-top:56px}
+h2{font:400 clamp(26px,7vw,32px)/1.15 "Marcellus",serif;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0;color:var(--mute)}
+
+.cal{margin:22px auto 0;max-width:330px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;font-variant-numeric:lining-nums tabular-nums}
+.cal span{position:relative;display:grid;place-items:center;height:40px;font-size:16px}
+.cal .h{color:var(--mute);font-size:13px;height:28px}
+.cal .x{color:#c9bcc0}
+.cal .on{font-family:"Abril Fatface",serif;font-size:22px}
+.cal .on svg{position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);overflow:visible}
+.ring{fill:none;stroke:url(#gfoil);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.drawn .ring{transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.3,1) .2s;stroke-dashoffset:0}
+.month{margin-top:10px;font-size:15px;color:var(--mute);letter-spacing:.05em}
+
+.time{font:400 clamp(44px,13vw,58px)/1 "Abril Fatface",serif;margin:14px 0 2px}
+.place{margin:22px 0 0;font-size:19px;line-height:1.45}
+.place b{display:block;font-weight:400;font-size:24px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:1px solid #d2b778;line-height:1.2;padding-top:2px}
+.links a:hover{border-bottom-width:2px}
+.count{margin:18px 0 0;font-size:18px}
+.count b{font-weight:400;font-family:"Abril Fatface",serif;font-size:24px}
+
+.rsvp{margin-top:64px;padding:34px 22px 30px;background:var(--blush);border-radius:2px}
+.btn{margin-top:18px;min-height:48px;padding:10px 28px;border:0;border-radius:999px;background:var(--ink);color:#fff;cursor:pointer;font-size:17px;letter-spacing:.02em}
+.btn:hover{background:#563f49}
+.note{min-height:1.6em;margin:12px 0 0;color:var(--mute);font-size:16px}
+.para{margin:0 0 18px;color:var(--mute);font-size:17px}
+.para b{display:block;font-weight:400;color:var(--ink);font-size:clamp(21px,6vw,25px);line-height:1.25;text-wrap:balance}
+.rsvp form{margin-top:18px;display:grid;gap:14px;text-align:left}
+.rsvp fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;background:#fffdf9;border:1px solid #dcc59c;border-radius:4px;cursor:pointer;font-size:18px}
+.opt input{width:20px;height:20px;accent-color:#3a2a31;margin:0;flex:none}
+.opt:has(input:checked){border-color:#3a2a31;box-shadow:0 0 0 1px #3a2a31}
+.fld{display:grid;gap:6px;font-size:16px;color:var(--mute)}
+.fld select,.fld textarea{font:17px/1.4 "Marcellus",serif;color:var(--ink);background:#fffdf9;border:1px solid #dcc59c;border-radius:4px;padding:10px 12px;min-height:48px;width:100%}
+.fld textarea{resize:vertical}
+.rsvp form .btn{justify-self:center;margin-top:4px}
+.rsvp .btn[disabled]{opacity:.6;cursor:wait}
+.done{margin:16px 0 0;font-size:19px;line-height:1.45}
+.done b{font-weight:400;font-family:"Abril Fatface",serif}
+.link{background:none;border:0;padding:6px 2px;margin-top:10px;min-height:44px;border-bottom:1px solid #d2b778;cursor:pointer;color:var(--ink)}
+.err{color:#9b3d3d}
+footer{margin-top:46px;color:var(--mute);font-size:16px}
+footer .sig{display:block;font:400 34px/1 "Mrs Saint Delafield",cursive;color:var(--ink);margin-top:6px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .fl,.lf,.num,.later,.paper.page{opacity:1!important}.num,.later{transform:none}.script{clip-path:none}.swash{stroke-dashoffset:0}.ring{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="6" stdDeviation="7" flood-color="#7a5a35" flood-opacity=".27"/></filter>
+    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7f1"/><stop offset="1" stop-color="#efe6d8"/></linearGradient>
+    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6efe4"/><stop offset="1" stop-color="#e8dbc7"/></linearGradient>
+    <linearGradient id="c3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfaf5"/><stop offset="1" stop-color="#f1e8da"/></linearGradient>
+    <g id="waves">
+      <path filter="url(#soft)" fill="url(#c2)" d="M0 0H420C380 44 318 30 274 74C222 126 246 190 170 222C106 248 62 212 0 276Z"/>
+      <path filter="url(#soft)" fill="url(#c1)" d="M0 0H344C312 32 262 26 224 64C182 106 198 158 136 180C84 198 52 170 0 212Z"/>
+      <path filter="url(#soft)" fill="url(#c3)" d="M0 0H262C236 26 194 22 166 52C134 86 146 122 98 138C62 150 36 132 0 158Z"/>
+      <path d="M262 0C236 26 194 22 166 52C134 86 146 122 98 138C62 150 36 132 0 158" fill="none" stroke="#c9a66b" stroke-width=".9" opacity=".55"/>
+      <path filter="url(#soft)" fill="url(#c1)" d="M0 0H176C156 20 126 18 104 40C82 62 88 88 58 98C36 106 18 96 0 108Z"/>
+    </g>
+  </defs>
+</svg>
+<div class="frame" aria-hidden="true"></div>
+<svg class="paper page tl" viewBox="0 0 420 280" aria-hidden="true"><use href="#waves"/></svg>
+<svg class="paper page br" viewBox="0 0 420 280" aria-hidden="true"><use href="#waves"/></svg>
+
+<div class="intro" id="intro">
+  <svg class="paper tl" viewBox="0 0 420 280" aria-hidden="true"><use href="#waves"/></svg>
+  <svg class="paper br" viewBox="0 0 420 280" aria-hidden="true"><use href="#waves"/></svg>
+  <button class="stage" id="open" type="button" aria-label="Abrir la invitación">
+    <div class="card3d">
+      <div class="inside"><span class="sig foil">María Lucía</span><small id="insideNote">12 de diciembre de 2026</small></div>
+      <div class="cover">
+        <div class="front"><svg class="mini" viewBox="0 0 420 280" aria-hidden="true"><use href="#waves"/></svg><svg class="mini br" viewBox="0 0 420 280" aria-hidden="true"><use href="#waves"/></svg><span class="emboss">50</span><span class="sig foil">María Lucía</span></div>
+        <div class="back"></div>
+      </div>
+    </div>
+  </button>
+  <p class="hint">Toca la tarjeta para abrirla</p>
+</div>
+
+<main>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gfoil" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8f6a2b"/><stop offset=".3" stop-color="#d8b46c"/><stop offset=".55" stop-color="#a27a33"/><stop offset=".75" stop-color="#f1dca4"/><stop offset="1" stop-color="#9b7431"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <p class="para later" id="para" style="--r:.2s" hidden>Con mucho cariño invitamos a<b id="paraName"></b></p>
+  <p class="who foil later" style="--r:.3s">María Lucía</p>
+  <p class="kicker later" style="--r:.4s">Celebremos juntos mis</p>
+  <div class="hero">
+    <svg id="fifty" viewBox="0 0 600 410" role="img" aria-label="50 años">
+      <linearGradient id="gnum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98a57"/><stop offset=".5" stop-color="#d4ad7a"/><stop offset="1" stop-color="#a87849"/></linearGradient>
+      <path class="swash" pathLength="1" d="M-40 322C70 300 160 282 255 294S420 334 520 304S630 266 660 272"/>
+      <text class="num" x="300" y="292" text-anchor="middle" font-family="Bodoni Moda, Didot, Bodoni 72, serif" font-size="330" font-weight="400" fill="url(#gnum)" letter-spacing="2">50</text>
+      <text class="script" x="360" y="362" text-anchor="middle" font-family="Mrs Saint Delafield, cursive" font-size="190" fill="url(#gfoil)">años</text>
+    </svg>
+  </div>
+  <div class="divider later" style="--r:2.6s" aria-hidden="true"><span></span><svg viewBox="0 0 12 12"><path d="M6 0 12 6 6 12 0 6Z"/></svg><span></span></div>
+  <p class="msg later" style="--r:2.8s">¡Acompáñanos a celebrar este gran día!</p>
+
+  <section class="later" style="--r:3.4s" aria-labelledby="t-fecha">
+    <h2 id="t-fecha">Sábado 12 de diciembre</h2>
+    <div class="cal" id="cal" aria-hidden="true"></div>
+    <p class="month">Diciembre de 2026</p>
+  </section>
+
+  <section aria-labelledby="t-lugar">
+    <p class="sub">A partir de las</p>
+    <p class="time" id="t-lugar">5:30 p. m.</p>
+    
+    <p class="place"><b>Restaurante ANNA</b>5a. avenida, zona 3, Sumpango</p>
+    <div class="links">
+      <a id="maps" target="_blank" rel="noopener">Ver en Google Maps</a>
+      <a id="waze" target="_blank" rel="noopener">Abrir en Waze</a>
+      <a id="gcal" target="_blank" rel="noopener">Agregar a mi calendario</a>
+    </div>
+    <p class="count" id="count" aria-live="off"></p>
+  </section>
+
+  <!-- <section class="rsvp" id="rsvp" aria-labelledby="t-rsvp">
+    <h2 id="t-rsvp">¿Nos acompañas?</h2>
+    <div id="rsvpBody" aria-live="polite"><p class="note">Cargando tu invitación…</p></div>
+  </section> -->
+
+  <footer>Con todo nuestro cariño,<span class="sig">su familia</span></footer>
+</main>
+
+<script>
+{
+  /* ===== Configuración (fase 2: conectar confirmación aquí) ===== */
+  const EVENTO = {
+    titulo: 'Cumpleaños 50 de María Lucía',
+    inicioUTC: Date.UTC(2026, 11, 12, 23, 30),   // 5:30 p. m. en Guatemala (UTC-6)
+    finUTC: Date.UTC(2026, 11, 13, 3, 30),
+    lugar: 'Restaurante ANNA, 5a. avenida, zona 3, Sumpango, Sacatepéquez',
+  };
+  /* Pega aquí la URL de tu Apps Script (Implementar > Aplicación web), termina en /exec */
+  const API = 'https://script.google.com/macros/s/AKfycbwx6U-5FaU75lfCHM5GK0mMta0RKkwbsuI94kEU_gWeladLgXjXMzMHzKsFEutUE3-W/exec';
+
+  /* ===== Utilidades ===== */
+  const $ = id => document.getElementById(id);
+
+  /* ===== Calendario de diciembre 2026 (empieza en martes) ===== */
+  const heads = ['D','L','M','M','J','V','S'].map(h => `<span class="h">${h}</span>`).join('');
+  let cells = '<span class="x"></span><span class="x"></span>';
+  for (let d = 1; d <= 31; d++) cells += d === 12
+    ? `<span class="on">12<svg viewBox="0 0 48 48"><path class="ring" pathLength="1" d="M30 7C16 4 4 13 5 26c1 12 13 18 24 16 12-2 17-12 14-22C40 10 30 5 19 8"/></svg></span>`
+    : `<span>${d}</span>`;
+  $('cal').innerHTML = heads + cells;
+  const calIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && document.body.classList.contains('opened')) { $('cal').classList.add('drawn'); calIO.disconnect(); } }), {threshold: .6});
+
+  /* ===== Abrir la tarjeta ===== */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('open').addEventListener('click', () => {
+    const b = document.body;
+    if (b.classList.contains('opening')) return;
+    b.classList.add('opening');
+    setTimeout(() => { b.classList.add('opened'); $('intro').setAttribute('aria-hidden', 'true'); calIO.observe($('cal')); }, reduce ? 0 : 1450);
+  });
+
+  /* ===== Cuenta regresiva ===== */
+  const plural = (n, s, p) => `<b>${n}</b> ${n === 1 ? s : p}`;
+  const tick = () => {
+    const ms = EVENTO.inicioUTC - Date.now();
+    if (ms <= 0) { $('count').textContent = '¡Hoy celebramos!'; return clearInterval(timer); }
+    const mins = Math.floor(ms / 60000), d = Math.floor(mins / 1440), h = Math.floor(mins % 1440 / 60), mi = mins % 60;
+    $('count').innerHTML = `Faltan ${plural(d, 'día', 'días')}, ${plural(h, 'hora', 'horas')} y ${plural(mi, 'minuto', 'minutos')}`;
+  };
+  const timer = setInterval(tick, 15000); tick();
+
+  /* ===== Enlaces ===== */
+  const q = encodeURIComponent, f = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  $('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + q('Restaurante ANNA, Sumpango, Sacatepéquez');
+  $('waze').href = 'https://waze.com/ul?q=' + q('Restaurante ANNA Sumpango') + '&navigate=yes';
+  $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + q(EVENTO.titulo)
+    + '&dates=' + f(EVENTO.inicioUTC) + '/' + f(EVENTO.finUTC) + '&location=' + q(EVENTO.lugar)
+    + '&details=' + q('¡Te esperamos para celebrar los 50 años de María Lucía!');
+
+  /* ===== Invitado y confirmación ===== */
+  const params = new URLSearchParams(location.search);
+  const code = (params.get('i') || location.hash.replace('#', '') || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  const body = $('rsvpBody');
+  const apiOk = /^https:\/\/script\.google\.com\//.test(API);
+  let guest = null;
+
+  const lugares = n => n === 1 ? '1 lugar reservado' : `${n} lugares reservados`;
+  // const renderMsg = (html) => { body.innerHTML = html; };
+
+  const renderMsg = (html) => { if (body) body.innerHTML = html; };
+
+  const renderForm = () => {
+    const p = guest.pases, para = p === 1 ? 'para ti' : 'para ustedes';
+    const opts = Array.from({length: p}, (_, k) => `<option value="${k + 1}"${k + 1 === (guest.asistentes || p) ? ' selected' : ''}>${k + 1} ${k ? 'personas' : 'persona'}</option>`).join('');
+    renderMsg(`
+      <p class="sub">Tenemos <b>${lugares(p)}</b> ${para}.</p>
+      <form id="rsvpForm" novalidate>
+        <fieldset>
+          <legend class="sr">¿Asistirás?</legend>
+          <label class="opt"><input type="radio" name="r" value="si"${guest.respuesta === 'si' ? ' checked' : ''}> Sí, ahí estaremos</label>
+          <label class="opt"><input type="radio" name="r" value="no"${guest.respuesta === 'no' ? ' checked' : ''}> No podremos asistir</label>
+        </fieldset>
+        <label class="fld" id="qty"${p === 1 ? ' hidden' : ''}>¿Cuántas personas asistirán?<select name="n">${opts}</select></label>
+        <label class="fld">Un mensaje para María Lucía (opcional)<textarea name="m" rows="3" maxlength="300"></textarea></label>
+        <button class="btn" type="submit">Enviar confirmación</button>
+        <p class="note" id="formNote"></p>
+      </form>`);
+    const form = $('rsvpForm');
+    const sync = () => { const r = form.r.value; $('qty').hidden = p === 1 || r === 'no'; };
+    form.addEventListener('change', sync); sync();
+    form.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const r = form.r.value;
+      if (!r) { $('formNote').innerHTML = '<span class="err">Elige si podrás asistir.</span>'; return; }
+      const btn = form.querySelector('.btn'); btn.disabled = true; btn.textContent = 'Enviando…'; $('formNote').textContent = '';
+      try {
+        const res = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+          body: JSON.stringify({i: code, respuesta: r, asistentes: r === 'si' ? Number(form.n.value) : 0, mensaje: form.m.value.trim()})});
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'error');
+        guest.respuesta = data.respuesta; guest.asistentes = data.asistentes;
+        renderDone(true);
+      } catch (e) {
+        btn.disabled = false; btn.textContent = 'Enviar confirmación';
+        $('formNote').innerHTML = '<span class="err">No se pudo enviar. Revisa tu conexión e intenta de nuevo.</span>';
+      }
+    });
+  };
+
+  const renderDone = (fresh) => {
+    const n = guest.asistentes;
+    const txt = guest.respuesta === 'si'
+      ? `${fresh ? '¡Gracias por confirmar!' : 'Ya confirmaste tu asistencia.'} ${n === 1 ? 'Te esperamos' : 'Los esperamos a las <b>' + n + '</b> personas'} el sábado 12 de diciembre.`
+      : `${fresh ? 'Gracias por avisarnos.' : 'Nos avisaste que no podrás asistir.'} Te vamos a extrañar.`;
+    renderMsg(`<p class="done">${txt}</p><button class="link" id="change" type="button">Cambiar mi respuesta</button>`);
+    $('change').addEventListener('click', renderForm);
+  };
+
+  const loadGuest = async () => {
+    if (!code) { renderMsg('<p class="sub">Para confirmar, abre el link personal que te enviamos por WhatsApp.</p>'); return; }
+    if (!apiOk) { renderMsg('<p class="sub">La confirmación todavía no está conectada.</p>'); return; }
+    try {
+      const res = await fetch(API + '?i=' + encodeURIComponent(code));
+      const data = await res.json();
+      if (!data.ok) { renderMsg('<p class="sub">No encontramos esta invitación. Revisa que el link esté completo o escríbenos por WhatsApp.</p>'); return; }
+      guest = {nombre: String(data.nombre), pases: Math.max(1, Number(data.pases) || 1), respuesta: data.respuesta || '', asistentes: Number(data.asistentes) || 0};
+      $('paraName').textContent = guest.nombre; $('para').hidden = false;
+      $('insideNote').textContent = 'Para ' + guest.nombre;
+      document.title = 'Invitación para ' + guest.nombre;
+      guest.respuesta ? renderDone(false) : renderForm();
+    } catch (e) {
+      renderMsg('<p class="sub">No pudimos cargar tu confirmación.</p><button class="link" id="retry" type="button">Intentar de nuevo</button>');
+      $('retry').addEventListener('click', () => { renderMsg('<p class="note">Cargando…</p>'); loadGuest(); });
+    }
+  };
+  loadGuest();
+}
+</script>
+</body>
+</html>
